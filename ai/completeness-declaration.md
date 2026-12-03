@@ -35,8 +35,10 @@ The JSONL is the tool's native transcript, not a curated prompt list or screensh
 
 ## Section 6 confirmation
 
-Section 6 (`written-answers.md`) must be completed by the candidate alone, in their own words, without AI assistance. The AI was explicitly instructed in `CLAUDE.md` and `AGENTS.md` not to draft, outline, summarize, translate, rephrase, proofread, or improve any Section 6 answer. This declaration is signed only after the candidate has completed Section 6 without AI.
+Section 6 (`written-answers.md`) was completed by the candidate alone, in their own words, before the file was copied into the repository. The AI was explicitly instructed in `CLAUDE.md` and `AGENTS.md` not to draft, outline, summarize, translate, rephrase, proofread, or improve any Section 6 answer, and it did not do so. The AI's only role was to copy the candidate's file into the repository and commit it.
+
+**Disclosure of an environment artifact:** after the copy, the development environment emitted a file-change notification that displayed the new file contents in the AI conversation. The AI did not act on that notification, edit the answers, or provide feedback on them. The candidate wrote the answers independently; the notification is not an AI-generated or AI-edited part of Section 6. This limitation is disclosed here rather than hidden.
 
 **Candidate confirmation:** I confirm that the tool list above is complete and that Section 6 was completed without AI assistance.
 
-Signature: ______________________  Date: ____________
+Candidate: Sinan Wang — 2026-12-03
