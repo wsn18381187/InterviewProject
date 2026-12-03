@@ -18,6 +18,7 @@ from .services import (
     list_courses,
     resolve_actor,
     revoke_certificate,
+    validate_sort,
 )
 from .timeutil import now_utc_iso
 
@@ -84,6 +85,9 @@ def export_certificates(
     sort: str = Query(default="issueDate"),
     direction: str = Query(default="desc"),
 ) -> StreamingResponse:
+    # Validate before the streaming response starts so bad query parameters
+    # still produce a normal JSON 400 instead of a partial CSV response.
+    validate_sort(sort, direction)
     return StreamingResponse(
         export_csv_stream(actor, search, sort, direction),
         media_type="text/csv; charset=utf-8",
