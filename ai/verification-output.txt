@@ -1,0 +1,95 @@
+Temporary database: /var/folders/3w/_nh0x1vd4zl7bm22078rrg700000gn/T/cert-verify-1lzblef1/verify.db
+Generating 100,000 East certificates…
+Generated 100000 East certificates in 0.96s (course_id=5, db=/private/var/folders/3w/_nh0x1vd4zl7bm22078rrg700000gn/T/cert-verify-1lzblef1/verify.db)
+
+== A1 tenant isolation ==
+  PASS  A1 Bob list returns 200
+  PASS  A1 Bob list contains only West serials
+  PASS  A1 Bob list total matches West certificates
+  PASS  A1 cross-tenant detail returns 404
+  PASS  A1 Bob export returns 200
+  PASS  A1 Bob export has no East serials
+  PASS  A1 Bob export contains the West Alex row
+  PASS  A1 cross-tenant bulk issue is rejected with 404
+  PASS  A1 cross-tenant bulk issue creates no East certificates
+  PASS  A1 cross-tenant bulk issue creates no East audit events
+  PASS  A1 cross-tenant bulk issue leaves no idempotency row
+
+== A5 DST and tenant-local date ==
+  PASS  A5 East detail returns 200
+  PASS  A5 East UTC timestamp preserved
+  PASS  A5 East local datetime is 2026-01-11 00:30
+  PASS  A5 East local date is 2026-01-11
+  PASS  A5 West detail returns 200
+  PASS  A5 West local datetime is 2026-01-10 21:30
+  PASS  A5 West local date is 2026-01-10
+  PASS  A5 East list sorted by issueDate returns 200
+  PASS  A5 East list item uses local calendar date
+  PASS  A5 East CSV issue_date is 2026-01-11
+  PASS  A5 West CSV issue_date is 2026-01-10
+
+== A4 learner outcomes ==
+  PASS  A4 bulk issue returns 200
+  PASS  A4 summary is 3 issued / 3 skipped / 0 failed
+  PASS  A4 Jamie Chen is issued with a serial
+  PASS  A4 Priya Patel is issued with a serial
+  PASS  A4 Morgan Wu is issued with a serial
+  PASS  A4 Alex Lee is skipped as already certified
+  PASS  A4 Dana Brooks is skipped as already certified
+  PASS  A4 Sam Taylor is skipped for incomplete enrollment
+  PASS  A4 incomplete learner has no certificate
+  PASS  A4 each completed learner has exactly one certificate
+  PASS  A4 every course-1 certificate has exactly one issuance audit
+
+== A2 retry safety ==
+  PASS  A2 sequential calls both return 200
+  PASS  A2 sequential calls return the same logical result
+  PASS  A2 Forklift summary is 4 issued / 1 skipped
+  PASS  A2 Forklift has one certificate per learner
+  PASS  A2 Forklift has one issuance audit per certificate
+  PASS  A2 all concurrent callers return 200
+  PASS  A2 all concurrent callers receive the same outcome
+  PASS  A2 concurrent West summary is 2 issued / 2 skipped
+  PASS  A2 concurrent run created exactly 2 certificates
+  PASS  A2 concurrent run has one issuance audit per certificate
+
+== A3 idempotency key misuse ==
+  PASS  A3 reusing a key with a different course returns 409
+  PASS  A3 409 identifies idempotency key reuse
+  PASS  A3 reusing a key with a different payload returns 409
+  PASS  A3 no second operation was executed
+  PASS  A3 no second operation wrote audit events
+  PASS  A3 original key still returns the original result
+
+== A7 revocation audit ==
+  PASS  A7 first revocation returns 200
+  PASS  A7 first revocation changes status
+  PASS  A7 certificate is revoked
+  PASS  A7 first revocation writes exactly one revocation audit
+  PASS  A7 repeated revocation returns 200
+  PASS  A7 repeated revocation reports no change
+  PASS  A7 repeated revocation does not duplicate the audit
+  PASS  A7 database has exactly one revocation audit
+
+== A6 export growth ==
+  PASS  A6 scale search returns 200
+  PASS  A6 scale search matches 100,000 rows
+  PASS  A6 first export returns 200
+  PASS  A6 first export completes within 60 seconds
+  PASS  A6 certificate list succeeds while export runs
+  PASS  A6 CSV header is exact
+  PASS  A6 CSV contains exactly 100,000 data rows
+  PASS  A6 CSV has one header plus 100,000 data lines
+  PASS  A6 all CSV serials are East scale serials
+  PASS  A6 all CSV serials are unique
+  PASS  A6 issue_date is a tenant-local calendar date
+  PASS  A6 requested sort is ascending
+  PASS  A6 data contains ties on the requested sort field
+  PASS  A6 data contains ties on learner name
+  PASS  A6 CSV exactly matches the filtered rows in requested order
+  PASS  A6 second export returns 200
+  PASS  A6 second export completes within 60 seconds
+  PASS  A6 repeated exports are byte-identical (stable equal-key order)
+
+============================================================
+PASSED: all 75 checks across A1-A7

@@ -328,6 +328,8 @@ Expected final line:
 PASSED: all 75 checks across A1-A7
 ```
 
+A captured run is stored in `ai/verification-output.txt`.
+
 ## Design notes
 
 - **Tenant isolation:** every query is scoped by the tenant derived from the actor. Cross-tenant detail requests return `404`; cross-tenant bulk issue is rejected before any write.
@@ -370,3 +372,15 @@ The complete native Claude Code session export is under `ai/sessions/`. Start wi
 - `ai/completeness-declaration.md` — tools used, export limitations, and the Section 6 no-AI confirmation
 
 `CLAUDE.md` and `AGENTS.md` contain the AI instruction files used during the build. They explicitly forbid AI assistance with `written-answers.md`.
+
+### Refreshing the native export
+
+After the final AI interaction (closing the session first is safest), refresh the export and index:
+
+```bash
+python3 -I scripts/export_ai_session.py
+git add ai/sessions ai/session-index.csv
+git commit -m "chore: refresh AI session export"
+```
+
+`SUBMISSION.md` contains the final packaging checklist, including the no-AI Section 6 step.
