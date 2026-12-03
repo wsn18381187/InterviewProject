@@ -12,7 +12,7 @@ This log records material decisions, including one AI recommendation that was re
 - **Context:** The backend had to be Go, Python, or Node with a mainstream framework, plus SQLite/MySQL/PostgreSQL. The frontend had to be React or Vue 3. The session had a one-hour limit.
 - **AI recommendation:** Node.js 24 + Express + `better-sqlite3` + React, because a single language and synchronous SQLite transactions were judged the lowest-risk path in 60 minutes.
 - **Candidate decision:** Rejected the Node recommendation and selected **Python 3.10 + FastAPI + stdlib `sqlite3` + React**. The candidate's stack choice is recorded in the session before implementation began.
-- **Why / trade-off:** The candidate preferred a Python backend for the follow-up interview and for defending the implementation. The cost is a two-language stack and manual transaction handling through `sqlite3`; the benefit is that the candidate can explain and extend the backend confidently.
+- **Why / trade-off:** The candidate made the stack selection; the AI recommendation was not adopted. The consequence is a two-language stack and manual transaction handling through stdlib `sqlite3`, in exchange for keeping the backend in Python. The rationale belongs to the candidate and can be discussed in the follow-up interview.
 - **Verification:** The Python implementation passed all 75 A1–A7 checks, including concurrent idempotency and the 100,000-row export (`./verify.sh`).
 - **Commits:** `505456e` (FastAPI/SQLite scaffold), `adb6511` (API and idempotency logic), `a10fbcb` (verification harness).
 - **Session evidence:** The AI recommendation and the candidate's "Python + React" answer are in the native JSONL export.

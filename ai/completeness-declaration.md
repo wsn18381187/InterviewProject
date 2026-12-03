@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | Claude Code CLI | `deepseek-flash` | `e996c57d-d59e-48ca-bd1a-22447471eb28` | `ai/sessions/claude-code-e996c57d-d59e-48ca-bd1a-22447471eb28.jsonl` | Planning, implementation, verification, documentation |
 
-No inline autocomplete or other AI tool was used for this submission. **Candidate must confirm this list is complete before submitting.** If another AI tool was used, add a row and export its session in the same structured form.
+No inline autocomplete or other AI tool was used. The candidate confirmed on 2026-12-03 that this is the complete list of AI tools used for this submission.
 
 ## Export contents
 
@@ -35,7 +35,7 @@ The JSONL is the tool's native transcript, not a curated prompt list or screensh
 
 ## Section 6 confirmation
 
-Section 6 (`written-answers.md`) was completed by the candidate alone, in their own words, without AI assistance. The AI was explicitly instructed in `CLAUDE.md` and `AGENTS.md` not to draft, outline, summarize, translate, rephrase, proofread, or improve any Section 6 answer.
+Section 6 (`written-answers.md`) must be completed by the candidate alone, in their own words, without AI assistance. The AI was explicitly instructed in `CLAUDE.md` and `AGENTS.md` not to draft, outline, summarize, translate, rephrase, proofread, or improve any Section 6 answer. This declaration is signed only after the candidate has completed Section 6 without AI.
 
 **Candidate confirmation:** I confirm that the tool list above is complete and that Section 6 was completed without AI assistance.
 
